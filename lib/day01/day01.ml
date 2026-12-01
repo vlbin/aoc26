@@ -1,17 +1,17 @@
 let top_three comparator list = List.sort comparator list |> List.take 3
 let product list = List.fold_left (fun acc (v, _) -> acc * v) 1 list
-let occurrences n l = List.filter (fun v -> v = n) l |> List.length
 
-let rec count_occurrences list occs =
-  match list with
-  | a :: rest ->
-      count_occurrences
-        (List.filter (fun v -> v <> a) rest)
-        ((a, occurrences a list) :: occs)
-  | [] -> occs
+let count_occurrences list =
+  let occs = Hashtbl.create 1000 in
+  List.iter
+    (fun i ->
+      let count = Option.value (Hashtbl.find_opt occs i) ~default:0 + 1 in
+      Hashtbl.replace occs i count)
+    list;
+  Hashtbl.to_seq occs |> List.of_seq
 
 let solve comparator input =
-  count_occurrences input [] |> top_three comparator |> product
+  count_occurrences input |> top_three comparator |> product
 
 let part1 = solve (fun (_, o1) (_, o2) -> compare o2 o1)
 let part2 = solve (fun (_, o1) (_, o2) -> compare o1 o2)
