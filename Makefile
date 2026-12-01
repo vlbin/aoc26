@@ -1,4 +1,4 @@
-EXE = ./day$(d)/day$(d).exe
+EXE = ./lib/day$(d)/day$(d).exe
 
 .PHONY: run test
 
