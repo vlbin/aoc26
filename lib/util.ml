@@ -3,3 +3,9 @@ let lines_to_ints path =
   String.split_on_char '\n' contents
   |> List.filter (fun v -> v <> "")
   |> List.map int_of_string
+
+let time label f =
+  let start = Unix.gettimeofday () in
+  let result = f () in
+  Printf.printf "%s: %.3f µs\n" label ((Unix.gettimeofday () -. start) *. 1_000_000.);
+  result

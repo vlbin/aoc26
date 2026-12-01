@@ -17,6 +17,8 @@ let part1 = solve (fun (_, o1) (_, o2) -> compare o2 o1)
 let part2 = solve (fun (_, o1) (_, o2) -> compare o1 o2)
 
 let () =
-  let input = Util.lines_to_ints Sys.argv.(1) in
-  Printf.printf "Part 1: %d\n" (part1 input);
-  Printf.printf "Part 2: %d\n" (part2 input)
+  let input = Util.time "parse" (fun () -> Util.lines_to_ints Sys.argv.(1)) in
+  let p1 = Util.time "part 1" (fun () -> part1 input) in
+  let p2 = Util.time "part 2" (fun () -> part2 input) in
+  Printf.printf "Part 1: %d\n" p1;
+  Printf.printf "Part 2: %d\n" p2
