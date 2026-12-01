@@ -10,8 +10,8 @@ let count_occurrences list =
     list;
   Hashtbl.to_seq occs |> List.of_seq
 
-let solve comparator input =
-  count_occurrences input |> top_three comparator |> product
+let solve comparator list =
+  count_occurrences list |> top_three comparator |> product
 
 let part1 = solve (fun (_, o1) (_, o2) -> compare o2 o1)
 let part2 = solve (fun (_, o1) (_, o2) -> compare o1 o2)
