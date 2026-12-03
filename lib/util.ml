@@ -9,6 +9,12 @@ let line_to_list path =
   String.fold_right (fun c acc -> c :: acc) contents []
   |> List.filter (fun v -> v <> '\n')
 
+let lines_to_grid path =
+  let contents = In_channel.with_open_bin path In_channel.input_all in
+  String.split_on_char '\n' contents
+  |> List.filter (fun v -> v <> "")
+  |> List.map (fun line -> List.init (String.length line) (String.get line))
+
 let time label f =
   let start = Unix.gettimeofday () in
   let result = f () in
